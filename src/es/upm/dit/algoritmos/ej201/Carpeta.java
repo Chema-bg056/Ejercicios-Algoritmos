@@ -33,6 +33,24 @@ public class Carpeta {
 
 	public void addSubcarpeta(Carpeta subcarpeta) {
 		this.subcarpetas.add(subcarpeta);
+		
+	}
+	public static double calcularPesoMB(Carpeta inicio) {
+		if(inicio ==null) {
+			return 0.0;
+		}
+		double pesoTotal = 0.0;
+		if (inicio.getArchivos()!= null) {
+			for(Archivo a : inicio.getArchivos()) {
+				pesoTotal += a.getPesoMB();
+			}
+		}
+		if(inicio.getSubcarpetas()!=null) {
+			for(Carpeta sub : inicio.getSubcarpetas()) {
+				pesoTotal += calcularPesoMB(sub);
+			}
+		}
+				return pesoTotal;
 	}
 	
 	
