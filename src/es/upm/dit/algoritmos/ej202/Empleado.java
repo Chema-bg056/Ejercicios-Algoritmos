@@ -30,8 +30,19 @@ public class Empleado {
 	public void addSubordinado(Empleado subordinado) {
 		this.subordinados.add(subordinado);
 	}
-
+	
 	public static double presupuestoEquipo(Empleado jefe) {
+		if(jefe.getSubordinados()==null) {
+			return jefe.getSalario();
+		}
+		double sumaSalarios = 0.0;
+		
+		for(Empleado sub : jefe.getSubordinados()) {
+			sumaSalarios += presupuestoEquipo(sub);
+		}
+		return sumaSalarios;
+	}
+	/*public static double presupuestoEquipo(Empleado jefe) {
 		if (jefe == null)
 			return 0.0;
 
@@ -46,5 +57,5 @@ public class Empleado {
 		}
 
 		return total;
-	}
+	}*/
 }

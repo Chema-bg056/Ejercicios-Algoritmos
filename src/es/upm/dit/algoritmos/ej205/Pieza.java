@@ -29,8 +29,23 @@ public class Pieza {
 	public void addComponente(Pieza componente) {
 		this.componentes.add(componente);
 	}
-
+	
 	public static boolean contieneDefectos(Pieza piezaPrincipal) {
+		
+		if(piezaPrincipal == null) {
+			return false;
+		}
+		if(piezaPrincipal.isDefectuosa()) return true;
+		
+		if(piezaPrincipal.getComponentes() != null) {
+			for(Pieza subPieza : piezaPrincipal.getComponentes()) {
+				if(contieneDefectos(subPieza)) return true;
+			}
+		}
+		return false;
+	}
+
+	/*public static boolean contieneDefectos(Pieza piezaPrincipal) {
 		if (piezaPrincipal == null)
 			return false;
 
@@ -51,6 +66,6 @@ public class Pieza {
 
 		// Ni la pieza ni sus descendientes tienen defectos
 		return false;
-	}
+	}*/
 
 }

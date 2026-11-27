@@ -29,8 +29,22 @@ public class Habilidad {
 	public void addDesbloqueables(Habilidad desbloqueable) {
 		this.desbloqueables.add(desbloqueable);
 	}
-
+	
 	public static int costeRamaCompleta(Habilidad raiz) {
+		if(raiz == null) {
+			return 0;
+		}
+		int sumaPuntos = raiz.getCoste();
+		
+		if(raiz.getDesbloqueables()!= null) {
+			for (Habilidad sub : raiz.getDesbloqueables()) {
+				sumaPuntos += costeRamaCompleta(sub);
+			}
+		}
+		return sumaPuntos;
+	}
+
+	/*public static int costeRamaCompleta(Habilidad raiz) {
 	    if (raiz == null) return 0;
 
 	    // Coste de la habilidad actual
@@ -44,5 +58,5 @@ public class Habilidad {
 	    }
 
 	    return total;
-	}
+	}*/
 }

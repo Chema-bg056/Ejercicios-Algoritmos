@@ -23,8 +23,25 @@ public class ElementoHTML {
 	public void addHijo(ElementoHTML hijo) {
 		this.hijos.add(hijo);
 	}
-
+	
 	public static int contarEtiquetas(ElementoHTML elemento, String tagBuscado) {
+		
+		if(elemento == null||tagBuscado == null) {
+			return 0;
+		}
+		int contador = 0;
+		if(elemento.getHijos() != null) {
+			for(ElementoHTML hijo : elemento.getHijos()) {
+				if(hijo.getTag().equals(tagBuscado)) {
+					contador++;
+					contarEtiquetas(hijo, tagBuscado);
+				}
+			}
+		}
+		return contador;
+	}
+
+	/*public static int contarEtiquetas(ElementoHTML elemento, String tagBuscado) {
 		if (elemento == null || tagBuscado == null)
 			return 0;
 
@@ -45,6 +62,6 @@ public class ElementoHTML {
 		}
 
 		return contador;
-	}
+	}*/
 
 }
